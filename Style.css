@@ -1,0 +1,37 @@
+/* style.css for 3D SEO website */
+
+:root {
+  --accent: #0f6cff;
+  --bg-gradient: linear-gradient(120deg,#0f172a 0%,#06202e 100%);
+  --card-bg: rgba(255,255,255,0.03);
+  --muted: #6b7280;
+}
+
+* {box-sizing:border-box; margin:0; padding:0; transition: all 0.3s ease;}
+html, body {height:100%; font-family: 'Inter', sans-serif; color:#e6eef8; background: var(--bg-gradient); perspective: 1200px;}
+
+header {display:flex; justify-content:space-between; align-items:center; padding:20px 40px; background: rgba(6,10,15,0.7); backdrop-filter: blur(6px); position: fixed; top:0; left:0; right:0; z-index:50;}
+.logo img {height:50px; width:50px; border-radius:8px;}
+nav ul {display:flex; gap:16px; list-style:none;}
+nav a {color:#dbeafe; text-decoration:none; padding:10px 12px; border-radius:6px; font-weight:600;}
+nav a:hover {transform: rotateY(10deg) translateY(-2px);}
+
+main {padding-top:100px;}
+.hero {display:flex; justify-content: space-between; align-items:center; gap:40px; transform-style: preserve-3d;}
+.hero-left, .hero-right {transform-style: preserve-3d; transition: transform 0.4s ease;}
+.hero-left:hover {transform: rotateY(-5deg) rotateX(5deg);}
+.hero-right:hover {transform: rotateY(5deg) rotateX(-5deg);}
+.hero-left h1 {font-size:36px; margin-bottom:20px;}
+.hero-left p {color: var(--muted); margin-bottom:20px;}
+.btn {padding:12px 20px; background:var(--accent); color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:700;}
+.hero-right img {width:100%; border-radius:12px;}
+
+.services {display:grid; grid-template-columns: repeat(3,1fr); gap:20px; padding:40px;}
+.card {background: var(--card-bg); padding:20px; border-radius:12px; text-align:center; transform-style: preserve-3d; transition: transform 0.5s ease, box-shadow 0.5s ease;}
+.card:hover {transform: translateZ(20px) rotateX(5deg) rotateY(-5deg); box-shadow:0 15px 30px rgba(0,0,0,0.3);}
+
+footer {text-align:center; padding:20px; color: var(--muted); border-top:1px solid rgba(255,255,255,0.1);}
+
+/* Responsive */
+@media(max-width:980px){ .hero {flex-direction: column;} .services {grid-template-columns: repeat(2,1fr);} nav ul {display:none;} }
+@media(max-width:560px){ .services {grid-template-columns: 1fr;} }
